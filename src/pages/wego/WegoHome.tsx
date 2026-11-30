@@ -1,6 +1,10 @@
 import { ArrowRight, Calendar, ExternalLink, HeartPulse, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import WegoLayout from "@/components/wego/WegoLayout";
+import { useEvents } from "@/hooks/usePosts";
+import { formatEventDateLabel } from "@/lib/eventOccurrences";
+import { isUpcomingMobileVisit } from "@/data/wegoSchedule";
+import decemberGraphic from "@/assets/december-mobile-health-clinic-schedule.png.asset.json";
 
 /**
  * WeGo Home — landing page for the Mobile Health Clinic program.
@@ -27,6 +31,8 @@ const faqPreview = [
 ];
 
 const WegoHome = () => {
+  const { data: events = [] } = useEvents();
+  const nextVisit = events.find((event) => isUpcomingMobileVisit(event));
   return (
     <WegoLayout>
       {/* ============ HERO ============ */}
@@ -155,10 +161,12 @@ const WegoHome = () => {
                 Full schedule
               </Link>
             </div>
+            <Link to="/wego/schedule" className="mb-4 block max-w-sm" aria-label="View the December 2026 Mobile Health Clinic schedule">
+              <img src={new URL(decemberGraphic.url, "https://contrast-love-fix.lovable.app").href} alt="December Mobile Health Clinic schedule now available. Find the date, time, and location of a stop near you." width={768} height={768} className="h-auto w-full rounded" />
+            </Link>
             <p className="text-base text-foreground/90">
-              Our schedule is updated regularly. Check the Schedule page for the
-              latest list of dates, times, and community locations across
-              District 6.
+              {nextVisit ? `${nextVisit.title} — ${formatEventDateLabel(nextVisit.event_date)}. ${nextVisit.event_time ?? ""}. ${nextVisit.event_location ?? ""}` :
+                "No additional Mobile Health Clinic visits are currently scheduled for December. Please check back for the next schedule."}
             </p>
             <Link
               to="/wego/schedule"

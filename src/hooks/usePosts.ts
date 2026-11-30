@@ -38,6 +38,7 @@ export type Post = {
 import { sortPostsForPublicList } from "@/lib/sortPosts";
 import {
   resolveEvent,
+  parseTimesFromText,
   type OccurrenceRow,
   type ResolvedFields,
 } from "@/lib/eventOccurrences";
@@ -154,7 +155,11 @@ export function useEvents(opts?: {
       list = [...list].sort((a, b) => {
         const ea = a.event_date ?? "9999";
         const eb = b.event_date ?? "9999";
-        return ea < eb ? -1 : ea > eb ? 1 : 0;
+        if (ea !== eb) return ea < eb ? -1 : 1;
+        if (a.category?.toLowerCase().includes("mobile") && b.category?.toLowerCase().includes("mobile")) {
+          return (parseTimesFromText(a.event_time)[0] ?? 0) - (parseTimesFromText(b.event_time)[0] ?? 0);
+        }
+        return 0;
       });
 
       // Upcoming = has a confirmed date whose Eastern end time hasn't passed.

@@ -1,0 +1,90 @@
+[
+  {
+    "date": "2026-12-01",
+    "type": "clinic",
+    "county": "Burke",
+    "time": "9:00 AM \u2013 12:00 PM",
+    "location": "Sardis Police Department",
+    "address": "909 Charles Perry Ave., Sardis, GA"
+  },
+  {
+    "date": "2026-12-01",
+    "type": "clinic",
+    "county": "Jenkins",
+    "time": "1:00 PM \u2013 4:00 PM",
+    "location": "B&T Fresh Market",
+    "address": "540 E. Winthrope Ave., Millen, GA"
+  },
+  {
+    "date": "2026-12-02",
+    "type": "clinic",
+    "county": "Warren",
+    "time": "9:00 AM \u2013 12:00 PM",
+    "location": "Library",
+    "address": "10 Warren St., Warrenton, GA"
+  },
+  {
+    "date": "2026-12-02",
+    "type": "clinic",
+    "county": "Glascock",
+    "time": "1:00 PM \u2013 4:00 PM",
+    "location": "Town Square \u2013 Southern Bank",
+    "address": "21 College St., Gibson, GA"
+  },
+  {
+    "date": "2026-12-03",
+    "type": "clinic",
+    "county": "Taliaferro",
+    "time": "9:00 AM \u2013 12:00 PM",
+    "location": "County School",
+    "address": "557 Broad St., Crawfordville, GA"
+  },
+  {
+    "date": "2026-12-03",
+    "type": "clinic",
+    "county": "McDuffie",
+    "time": "1:00 PM \u2013 4:00 PM",
+    "location": "Dearing Community Center",
+    "address": "4616 Augusta Hwy., Dearing, GA"
+  },
+  {
+    "date": "2026-12-08",
+    "type": "clinic",
+    "county": "Emanuel",
+    "time": "9:00 AM \u2013 12:00 PM",
+    "location": "Garfield City Hall",
+    "address": "304 Monroe St., Garfield, GA"
+  },
+  {
+    "date": "2026-12-08",
+    "type": "clinic",
+    "county": "Jefferson",
+    "time": "1:00 PM \u2013 4:00 PM",
+    "location": "Parking lot across from Jet at Bartow Cafe",
+    "address": "5200 US-319, Bartow, GA 30413"
+  },
+  {
+    "date": "2026-12-09",
+    "type": "clinic",
+    "county": "Wilkes",
+    "time": "9:00 AM \u2013 12:00 PM",
+    "location": "Ingles Grocery Store",
+    "address": "110 Ann Denard Dr., Washington, GA"
+  },
+  {
+    "date": "2026-12-09",
+    "type": "clinic",
+    "county": "Lincoln",
+    "time": "1:00 PM \u2013 4:00 PM",
+    "location": "American Legion",
+    "address": "1070 Thomas Lane Post Rd., Lincolnton, GA"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "clinic",
+    "county": "Columbia",
+    "time": "9:00 AM \u2013 12:00 PM",
+    "location": "Concerned Women \u2013 Front of the Building",
+    "address": "114 East Robinson Ave., Grovetown, GA"
+  }
+]

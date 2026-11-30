@@ -1,4 +1,5 @@
 - [x] Event dates: per-occurrence dates, ET rollover, admin editor, rehearsal, package + go-live kit
-- [ ] Go-live (Compass merge, .htaccess redirects, package upload) — waiting for user to confirm the Pair package upload
+- [x] Go-live (Compass merge, .htaccess redirects, package upload) — user confirmed upload and merge was verified
 - [x] ServSafe: convert and check the 2027 PDF, add download/print and registration information, verify and package
 - [x] Homepage relevance: expiration/feature controls, current-news filtering, upcoming-event ordering, tests and Pair package
+- [x] December Mobile Health Clinic: verified 11 existing visits, featured supplied graphic, updated notes/download, tested rollover and packaged

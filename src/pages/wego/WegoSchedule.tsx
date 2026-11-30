@@ -6,17 +6,23 @@ import {
   Clock,
   AlertCircle,
   Download,
+  Printer,
   LayoutGrid,
   Table as TableIcon,
   Filter,
 } from "lucide-react";
 import WegoLayout from "@/components/wego/WegoLayout";
 import ManagedLink from "@/components/ManagedLink";
-import { todayKey as getTodayKey } from "@/lib/eventDate";
+import { easternNow } from "@/lib/eventOccurrences";
+import { Button } from "@/components/ui/button";
+import decemberGraphic from "@/assets/december-mobile-health-clinic-schedule.png.asset.json";
+import decemberPdf from "@/assets/december-2026-mobile-health-clinic-schedule.pdf.asset.json";
 import {
   entryTypeLabel,
   formatLongDate,
   groupByDate,
+  compareScheduleEntries,
+  isUpcomingMobileVisit,
   type ScheduleEntry,
   type ScheduleEntryType,
 } from "@/data/wegoSchedule";
@@ -39,7 +45,8 @@ const TYPE_BADGE: Record<ScheduleEntryType, string> = {
   holiday: "bg-muted text-foreground border border-border",
 };
 
-const PDF_HREF = "/wego-may-2026-schedule.pdf";
+const PDF_HREF = new URL(decemberPdf.url, "https://contrast-love-fix.lovable.app").href;
+const GRAPHIC_HREF = new URL(decemberGraphic.url, "https://contrast-love-fix.lovable.app").href;
 
 /** Build a Google Maps search URL for a venue + address. */
 const mapsHref = (entry: ScheduleEntry) => {
@@ -57,7 +64,7 @@ const hasDirections = (e: ScheduleEntry) =>
 
 /** Map a Post (database event) into the ScheduleEntry shape this page renders. */
 function postToEntry(p: Post): ScheduleEntry | null {
-  const date = (p.event_date ?? p.published_at ?? "").slice(0, 10);
+  const date = (p.event_date ?? "").slice(0, 10);
   if (!date) return null;
   const cat = (p.category ?? "").toLowerCase();
   // Try new title format ("Burke County Mobile Clinic – June 2, 2026") first,
@@ -97,7 +104,29 @@ function postToEntry(p: Post): ScheduleEntry | null {
 type ViewMode = "cards" | "table";
 
 const WegoSchedule = () => {
-  const todayKey = getTodayKey();
+  const todayKey = easternNow().key;
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState("");
+  async function downloadSchedule() {
+    setDownloading(true);
+    setDownloadError("");
+    try {
+      const response = await fetch(PDF_HREF);
+      if (!response.ok) throw new Error("Download failed");
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "december-2026-mobile-health-clinic-schedule.pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch {
+      setDownloadError("The download could not be completed. Please open the printable schedule to save a copy.");
+    } finally {
+      setDownloading(false);
+    }
+  }
   // includeCancelled: true so canceled stops stay listed with a "Canceled"
   // label instead of silently disappearing from the schedule.
   const { data: events = [], isLoading, isError } = useEvents({
@@ -122,10 +151,7 @@ const WegoSchedule = () => {
     const list: ScheduleEntry[] = [];
 
     for (const p of events) {
-      const cat = (p.category ?? "").toLowerCase();
-      if (!cat.includes("mobile") && !cat.includes("clinic") && !cat.includes("special")) {
-        continue;
-      }
+      if (!isUpcomingMobileVisit(p)) continue;
       const entry = postToEntry(p);
       if (!entry) continue;
       if (!allowedPrefixes.some((pref) => entry.date.startsWith(pref))) continue;
@@ -142,7 +168,9 @@ const WegoSchedule = () => {
         month: "long",
         year: "numeric",
       });
-    const monthLabel = `${fmt(currentMonthPrefix)} – ${fmt(nextMonthPrefix)}`;
+    const months = Array.from(new Set(list.map((e) => e.date.slice(0, 7)))).sort();
+    const monthLabel = months.length ? months.map(fmt).join(" – ") :
+      todayKey <= "2026-12-31" ? "December 2026" : fmt(currentMonthPrefix);
     return { entries: list, monthLabel, cancelledKeys: cancelled, noteByKey: notes };
   }, [events, todayKey]);
 
@@ -168,7 +196,7 @@ const WegoSchedule = () => {
     () =>
       filtered
         .filter((e) => (county === "all" ? true : isPublic(e)))
-        .sort((a, b) => a.date.localeCompare(b.date)),
+        .sort(compareScheduleEntries),
     [filtered, county],
   );
 
@@ -185,7 +213,7 @@ const WegoSchedule = () => {
             Mobile Health Clinic Schedule
           </h1>
           <div aria-hidden="true" className="mt-3 h-1 w-20 bg-accent-gold" />
-          <p className="mt-2 text-sm text-muted-foreground">Updated October 30, 2026</p>
+          <p className="mt-2 text-sm text-muted-foreground">Updated November 30, 2026</p>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
             Dates, times, and locations may change. Please call ahead to
             confirm a stop before traveling.
@@ -206,32 +234,30 @@ const WegoSchedule = () => {
           <section aria-labelledby="month-heading">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <h2 id="month-heading" className="text-2xl font-semibold">
-                Schedule
+                {monthLabel} Schedule
               </h2>
               <p className="text-sm text-muted-foreground">Subject to change</p>
             </div>
 
             <div
               role="note"
-              aria-labelledby="november-heading"
+              aria-labelledby="december-heading"
               className="mt-4 rounded-lg border-l-4 border-primary bg-muted/40 p-4"
             >
-              <h3 id="november-heading" className="text-base font-semibold">
-                November 2026 Schedule Notes
+              <h3 id="december-heading" className="text-base font-semibold">
+                December 2026 Mobile Clinic Holiday Schedule
               </h3>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed">
                 <li>
-                  <strong>Wednesday, November 11</strong> — Holiday: no Mobile
-                  Unit services.
+                  <strong>Wednesday, December 23</strong> — Close at noon.
                 </li>
                 <li>
-                  <strong>Wednesday, November 25</strong> — The Mobile Unit
-                  closes at 12:00 noon.
+                  <strong>Thursday, December 24 &amp; Friday, December 25</strong> — Closed for the holiday.
                 </li>
                 <li>
-                  <strong>Thursday, November 26 &amp; Friday, November 27</strong>{" "}
-                  — Holiday: no Mobile Unit services.
+                  <strong>Thursday, December 31</strong> — Close at noon.
                 </li>
+                <li><strong>Friday, January 1, 2027</strong> — Closed for the holiday.</li>
               </ul>
             </div>
 
@@ -341,25 +367,27 @@ const WegoSchedule = () => {
                     </button>
                   </div>
 
-                  <a
-                    href={PDF_HREF}
-                    download
-                    className="inline-flex min-h-[40px] items-center gap-1 rounded border border-primary px-3 py-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
+                  <Button variant="outline" onClick={downloadSchedule} disabled={downloading}>
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    Download PDF
-                  </a>
+                    {downloading ? "Downloading…" : "Download PDF"}
+                  </Button>
+                  <Button variant="outline" asChild>
+                    <a href={PDF_HREF} target="_blank" rel="noopener noreferrer"><Printer aria-hidden="true" />Print Schedule<span className="sr-only"> (PDF opens in a new tab)</span></a>
+                  </Button>
                 </div>
               </div>
             )}
+
+            {downloadError && <p role="alert" className="mt-3 text-destructive">{downloadError}</p>}
 
             {!isLoading && !isError && grouped.length === 0 && (
               <p
                 role="status"
                 className="mt-6 rounded-lg border border-dashed border-border bg-muted/40 p-6 text-center text-sm text-muted-foreground"
               >
-                No stops scheduled in the next two months. Try another county or
-                call 1-877-884-WEGO.
+                {county !== "all" ? "No upcoming visits are scheduled for this county." : todayKey <= "2026-12-31" ?
+                  "No additional Mobile Health Clinic visits are currently scheduled for December. Please check back for the next schedule." :
+                  "No upcoming Mobile Health Clinic visits are currently scheduled. Please check back for the next schedule."}
               </p>
             )}
 
@@ -491,6 +519,7 @@ const WegoSchedule = () => {
           </section>
 
           <aside aria-label="Sidebar" className="space-y-6">
+            <img src={GRAPHIC_HREF} alt="December Mobile Health Clinic schedule now available. View confirmed dates, times, and locations below or call 1-877-884-WEGO." width={768} height={768} className="h-auto w-full rounded" />
             <section
               aria-labelledby="call-heading"
               className="rounded-lg border border-border p-5"

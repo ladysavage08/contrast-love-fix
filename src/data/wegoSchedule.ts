@@ -1,8 +1,8 @@
 /**
  * Mobile Health Clinic ("WeGo") monthly schedule.
  *
- * Single source of truth for the Schedule page. To publish a new month,
- * add another entry to `monthlySchedules` and update `currentMonthKey`.
+ * Schedule display helpers and historical monthly snapshots.
+ * Public upcoming stops are read from administrator-entered database events.
  *
  * Entry types:
  *  - "clinic":      A community stop where the mobile clinic provides services.
@@ -41,6 +41,31 @@ export interface MonthlySchedule {
   /** ISO month key (YYYY-MM) — used internally. */
   monthKey: string;
   entries: ScheduleEntry[];
+}
+
+import { isOccurrenceOver, parseTimesFromText } from "@/lib/eventOccurrences";
+
+/** Only confirmed, unfinished mobile visits enter upcoming schedules. */
+export function isUpcomingMobileVisit(post: {
+  category: string | null;
+  event_date: string | null;
+  event_end_date: string | null;
+  event_time: string | null;
+  cancelled?: boolean;
+}, now: Date = new Date()): boolean {
+  const category = (post.category ?? "").toLowerCase();
+  return category.includes("mobile") && !category.includes("holiday") &&
+    !category.includes("maintenance") && !category.includes("training") &&
+    !post.cancelled && !!post.event_date && !isOccurrenceOver({
+      event_date: post.event_date,
+      end_date: post.event_end_date,
+      event_time: post.event_time,
+    }, now);
+}
+
+export function compareScheduleEntries(a: ScheduleEntry, b: ScheduleEntry): number {
+  return a.date.localeCompare(b.date) ||
+    (parseTimesFromText(a.time)[0] ?? 0) - (parseTimesFromText(b.time)[0] ?? 0);
 }
 
 /**
@@ -217,7 +242,7 @@ export function groupByDate(entries: ScheduleEntry[]): Array<{
   }
   return Array.from(map.entries())
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, entries]) => ({ date, entries }));
+    .map(([date, entries]) => ({ date, entries: [...entries].sort(compareScheduleEntries) }));
 }
 
 /** Format an ISO date as "Tuesday, May 5". Locale-stable (en-US). */

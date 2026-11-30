@@ -86,9 +86,11 @@ const Index = () => {
   const usesSeptemberMobileClinicGraphic = (p: {
     category?: string | null;
     event_date?: string | null;
+    featured_image_url?: string | null;
   }) =>
-    p.category === "Mobile Clinic" &&
-    (p.event_date ?? "").slice(0, 7) === "2026-09";
+    (p.category === "Mobile Clinic" &&
+    (p.event_date ?? "").slice(0, 7) === "2026-09") ||
+    !!p.featured_image_url?.includes("december-mobile-health-clinic-schedule.png");
 
   const news = selectHomepagePosts(allNews.filter(passesHomepageMobileRule));
   const upcomingEvents = allUpcomingEvents.filter(passesHomepageMobileRule).slice(0, 4);

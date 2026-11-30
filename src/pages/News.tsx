@@ -15,8 +15,9 @@ export const postDateLabel = (p: Post) =>
     : formatPostDate(p.published_at);
 
 const usesSeptemberMobileClinicGraphic = (p: Post) =>
-  p.category === "Mobile Clinic" &&
-  (p.event_date ?? "").slice(0, 7) === "2026-09";
+  (p.category === "Mobile Clinic" &&
+  (p.event_date ?? "").slice(0, 7) === "2026-09") ||
+  !!p.featured_image_url?.includes("december-mobile-health-clinic-schedule.png");
 
 const PostCard = ({ post, past = false }: { post: Post; past?: boolean }) => (
   <li className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
