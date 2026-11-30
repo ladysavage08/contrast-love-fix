@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useParams, Navigate, Link, useLocation } from "react-router-dom";
+import { useParams, Navigate, Link } from "react-router-dom";
 import {
   Phone,
   MapPin,
@@ -13,19 +12,13 @@ import {
   Utensils,
   Video,
   ImageIcon,
-  Printer,
+
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SocialIcons from "@/components/SocialIcons";
 import { counties, type CountyRelatedLink } from "@/data/counties";
 import { useCountyHours, applyHoursOverrides } from "@/hooks/useCountyHours";
-import { useScheduleExceptions, useTodayET } from "@/hooks/useScheduleExceptions";
-import { activeException, describeException, formatDateKey } from "@/lib/clinicSchedule";
-import { CountyHolidayAlert, StaffingTable } from "@/components/CountySchedule";
-import { ScheduleUpdateCallout } from "@/components/ScheduleUpdateNotice";
-import { hasNewSchedule } from "@/lib/scheduleUpdate";
-import { NOTICE_COUNTIES } from "@/pages/CountyScheduleNotice";
 import burkeImage from "@/assets/county-burke.jpg";
 
 /**
@@ -79,27 +72,11 @@ const InfoCard = ({
 const CountyPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const hoursOverrides = useCountyHours();
-  const { exceptions } = useScheduleExceptions();
-  const today = useTodayET();
   const baseCounty = counties.find((c) => c.slug === slug);
-  const { hash } = useLocation();
-  const calloutReady =
-    !!baseCounty &&
-    hasNewSchedule(baseCounty.slug, today) &&
-    hoursOverrides.some((o) => o.county_slug === baseCounty.slug && !!o.staffing);
-
-  // The callout renders after the schedule loads, so follow the #schedule-update link then.
-  useEffect(() => {
-    if (hash !== "#schedule-update" || !calloutReady) return;
-    const el = document.getElementById("schedule-update");
-    el?.scrollIntoView({ block: "start" });
-    el?.focus({ preventScroll: true });
-  }, [hash, calloutReady]);
 
   if (!baseCounty) return <Navigate to="/counties" replace />;
 
   const county = applyHoursOverrides(baseCounty, hoursOverrides);
-  const todayException = activeException(exceptions, county.slug, today);
 
 
   const heroSrc = county.heroImage ? heroImageMap[county.heroImage] : undefined;
@@ -188,13 +165,6 @@ const CountyPage = () => {
           </div>
         </section>
 
-        <CountyHolidayAlert
-          exceptions={exceptions}
-          countySlug={county.slug}
-          countyName={county.name}
-          today={today}
-        />
-
         {/* Two-column body */}
         <div className="grid gap-6 md:gap-8 lg:grid-cols-[1fr_320px]">
           {/* Main column */}
@@ -236,20 +206,8 @@ const CountyPage = () => {
               </InfoCard>
             )}
 
-            <ScheduleUpdateCallout
-              countySlug={county.slug}
-              healthDept={county.healthDept}
-              staffing={county.staffing}
-              today={today}
-            />
-
             {hours.length > 0 && (
               <InfoCard icon={Clock} title="Hours of Operation">
-                {todayException && (
-                  <p className="mb-3 rounded border border-border bg-muted/40 px-3 py-2 text-sm font-semibold text-foreground">
-                    Today ({formatDateKey(today, { year: false })}): {describeException(todayException)}
-                  </p>
-                )}
                 <table className="w-full text-left text-sm">
                   <caption className="sr-only">{county.name} office hours</caption>
                   <thead>
@@ -272,29 +230,6 @@ const CountyPage = () => {
                     <Utensils className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                     {county.lunchClosure}
                   </p>
-                )}
-                {county.staffing && (
-                  <div className="mt-5 border-t border-border pt-4">
-                    <h3 className="text-base font-semibold text-foreground">
-                      Nursing and receptionist availability
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Nursing services are offered only on the days marked below. A receptionist can
-                      help with questions, appointments and paperwork on the other open days.
-                    </p>
-                    <div className="mt-2">
-                      <StaffingTable staffing={county.staffing} countyName={county.name} />
-                    </div>
-                    {NOTICE_COUNTIES[county.slug] && (
-                      <Link
-                        to={`/counties/${county.slug}/schedule-notice`}
-                        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-2"
-                      >
-                        <Printer className="h-4 w-4" aria-hidden="true" />
-                        Printable clinic schedule notice
-                      </Link>
-                    )}
-                  </div>
                 )}
               </InfoCard>
             )}

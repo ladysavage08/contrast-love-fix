@@ -34,8 +34,6 @@ const staticPages: SearchEntry[] = [
   { title: "Healthy Pregnancy Starts with Support", url: "/healthy-pregnancy-support", snippet: "Help applying for pregnancy Medicaid and free Home Visiting support for eligible moms and babies.", section: "Women's Health" },
   { title: "American Diabetes Month 2026", url: "/diabetes-awareness-month", snippet: "Learn diabetes warning signs, your prediabetes risk, prevention tips, and trusted CDC resources.", section: "Site" },
   { title: "HIV & AIDS: Understanding, Prevention, Testing & Treatment", url: "/health/hiv-aids", snippet: "What HIV and AIDS are, how HIV is and is not transmitted, testing, prevention (condoms, PrEP, PEP), treatment, U=U, and ECHD services.", section: "Programs" },
-  { title: "Warren County Clinic Schedule Notice", url: "/counties/warren/schedule-notice", snippet: "Printable notice: nursing days, receptionist days and holiday schedule changes at the Warren County Health Department.", section: "Counties" },
-  { title: "Lincoln County Clinic Schedule Notice", url: "/counties/lincoln/schedule-notice", snippet: "Printable notice: nursing days, receptionist days and holiday schedule changes at the Lincoln County Health Department.", section: "Counties" },
   { title: "HOPWA Services", url: "/hopwa", snippet: "Housing Opportunities for Persons With AIDS — housing assistance and supportive services for individuals and families affected by HIV/AIDS.", section: "Site" },
   { title: "News", url: "/news", snippet: "District news and announcements.", section: "News" },
   { title: "Calendar", url: "/calendar", snippet: "Upcoming events, clinics, and community visits.", section: "Calendar" },

@@ -9,7 +9,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
-import { ScheduleUpdateBanner } from "@/components/ScheduleUpdateNotice";
 import TaliaferroClosureBanner from "@/components/TaliaferroClosureBanner";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -151,8 +150,6 @@ const Index = () => {
             East Central Health District
           </h1>
           <HeroSlider />
-
-          <ScheduleUpdateBanner />
 
           <section aria-labelledby="news-heading">
             <div className="mb-4 flex items-end justify-between border-b border-border pb-2">

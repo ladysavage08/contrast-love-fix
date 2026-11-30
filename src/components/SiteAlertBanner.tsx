@@ -45,7 +45,7 @@ function BannerRow({ banner, storageKey }: { banner: BannerSettings; storageKey:
     <div
       role={role}
       aria-live={banner.style === "alert" ? "assertive" : "polite"}
-      className={`${STYLE_CLASSES[banner.style]} print:hidden`}
+      className={STYLE_CLASSES[banner.style]}
     >
       <div className="container flex flex-col items-start gap-2 py-2.5 sm:flex-row sm:items-center sm:gap-4">
         <div className="flex flex-1 items-start gap-2 text-sm sm:items-center">

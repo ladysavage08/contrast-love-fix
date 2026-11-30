@@ -55,12 +55,6 @@ All colors MUST be HSL.
     --ribbon-hover: 355 78% 28%;
     --ribbon-soft: 355 80% 97%;
     --ribbon-medium: 355 70% 86%;
-    /* Non-emergency notice: cream surface, navy text, amber accent */
-    --notice: 43 100% 95%;
-    --notice-foreground: 222 60% 18%;
-    --notice-accent: 36 100% 30%;
-    --notice-badge: 42 100% 62%;
-    --notice-border: 40 70% 70%;
     --autumn: 25 85% 40%;
     --autumn-soft: 32 90% 93%;
 
@@ -231,16 +225,5 @@ All colors MUST be HSL.
   select,
   textarea {
     min-height: 44px;
-  }
-}
-
-/* Printable clinic notices: US Letter portrait, notice only. */
-@media print {
-  @page {
-    size: letter portrait;
-    margin: 0.6in;
-  }
-  body:has(.print-notice) {
-    background: #fff;
   }
 }

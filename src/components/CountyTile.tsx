@@ -1,20 +1,8 @@
-import { ArrowRight, CalendarClock, Clock, Info, MapPin, Phone, Stethoscope, User } from "lucide-react";
+import { ArrowRight, Clock, Info, MapPin, Phone, User } from "lucide-react";
 import type { County } from "@/data/counties";
-import { NewScheduleBadge } from "@/components/ScheduleUpdateNotice";
-import {
-  describeException,
-  exceptionTiming,
-  formatExceptionDates,
-  staffingShortLines,
-  type ScheduleException,
-} from "@/lib/clinicSchedule";
 
 interface CountyTileProps {
   county: County;
-  /** Soonest holiday change that has not ended yet, from the central schedule. */
-  nextException?: ScheduleException;
-  /** Today in Eastern Time (YYYY-MM-DD). */
-  today?: string;
 }
 
 /**
@@ -37,17 +25,14 @@ interface CountyTileProps {
  *  - Icons are aria-hidden; the visible text carries the meaning.
  *  - Optional fields gracefully omit if not present on the source page.
  */
-const CountyTile = ({ county, nextException, today }: CountyTileProps) => {
+const CountyTile = ({ county }: CountyTileProps) => {
   const isLive = county.status === "live";
 
   return (
     <article className="flex h-full w-full flex-col overflow-hidden rounded-lg border border-t-[3px] border-border border-t-accent-gold bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-md focus-within:shadow-md sm:min-h-[420px]">
       {/* Header */}
       <header className="border-b border-border px-4 py-3.5 sm:p-5">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <h3 className="text-base font-bold text-foreground sm:text-xl">{county.name}</h3>
-          {today && <NewScheduleBadge countySlug={county.slug} today={today} />}
-        </div>
+        <h3 className="text-base font-bold text-foreground sm:text-xl">{county.name}</h3>
         <p className="mt-0.5 text-sm text-muted-foreground sm:mt-1">{county.healthDept}</p>
       </header>
 
@@ -136,37 +121,6 @@ const CountyTile = ({ county, nextException, today }: CountyTileProps) => {
                   <dt className="sr-only">Lunch / special hours</dt>
                   <dd className="text-muted-foreground">
                     {county.lunchClosure}
-                  </dd>
-                </div>
-              </div>
-            )}
-
-            {county.staffing && (
-              <div className="flex items-start gap-3">
-                <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <div>
-                  <dt className="sr-only">Nursing and receptionist availability</dt>
-                  <dd className="leading-relaxed text-foreground">
-                    {staffingShortLines(county.staffing).map((line) => (
-                      <span key={line} className="block">{line}</span>
-                    ))}
-                  </dd>
-                </div>
-              </div>
-            )}
-
-            {nextException && (
-              <div className="flex items-start gap-3">
-                <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <div>
-                  <dt className="text-xs uppercase tracking-wide text-muted-foreground">
-                    {today && exceptionTiming(nextException, today) === "active"
-                      ? "Holiday schedule today"
-                      : "Next holiday schedule change"}
-                  </dt>
-                  <dd className="text-foreground">
-                    <span className="block font-semibold">{formatExceptionDates(nextException, true)}</span>
-                    {describeException(nextException)}
                   </dd>
                 </div>
               </div>

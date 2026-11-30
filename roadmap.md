@@ -4,6 +4,3 @@
 - [x] Homepage relevance: expiration/feature controls, current-news filtering, upcoming-event ordering, tests and Pair package
 - [x] December Mobile Health Clinic: verified 11 existing visits, featured supplied graphic, updated notes/download, tested rollover and packaged
 - [x] World AIDS Day 2026: timed homepage slide, news article, permanent /health/hiv-aids page, checks and Pair package
-- [x] December 2026 clinic schedule: Warren/Lincoln staffing, dated holiday exceptions on county pages and cards, notice article + banner, printable notices with PDFs, checks and Pair package
-- [ ] Open with user: confirmed Dec 23 hours for Warren, Jefferson, Screven; Taliaferro Friday conflict (card says 8–1 by appt., page says closed)
-- [x] Highlight new Lincoln/Warren schedules: homepage notice, NEW SCHEDULE badges, county callouts, auto-removal Jan 1, 2027 ET, checks and Pair package

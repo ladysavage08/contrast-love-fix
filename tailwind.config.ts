@@ -67,13 +67,6 @@ export default {
           DEFAULT: "hsl(var(--autumn))",
           soft: "hsl(var(--autumn-soft))",
         },
-        notice: {
-          DEFAULT: "hsl(var(--notice))",
-          foreground: "hsl(var(--notice-foreground))",
-          accent: "hsl(var(--notice-accent))",
-          badge: "hsl(var(--notice-badge))",
-          border: "hsl(var(--notice-border))",
-        },
         "accent-gold": {
           DEFAULT: "hsl(var(--accent-gold))",
           foreground: "hsl(var(--accent-gold-foreground))",
