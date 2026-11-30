@@ -4,3 +4,4 @@
 - [x] Homepage relevance: expiration/feature controls, current-news filtering, upcoming-event ordering, tests and Pair package
 - [x] December Mobile Health Clinic: verified 11 existing visits, featured supplied graphic, updated notes/download, tested rollover and packaged
 - [x] World AIDS Day 2026: timed homepage slide, news article, permanent /health/hiv-aids page, checks and Pair package
+- [x] World AIDS Day community event (Delta Sigma Theta, Dec 1 6–8 PM): published with flyer, directions link, verified auto-expiry
