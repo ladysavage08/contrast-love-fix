@@ -221,6 +221,7 @@ export const programs: Program[] = [
       { label: "PrEP Education & Referrals", href: "/programs/hiv-prevention#prep" },
       { label: "Linkage to Care", href: "/programs/hiv-prevention#linkage-to-care" },
       { label: "HIV Prevention Outreach", href: "/programs/hiv-prevention#outreach" },
+      { label: "HIV & AIDS: The Basics", href: "/health/hiv-aids" },
     ],
   },
   {

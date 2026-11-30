@@ -22,3 +22,22 @@ describe("American Diabetes Month homepage slide schedule (Eastern Time)", () =>
     expect(isSlideActive(breast, t("2026-11-15T12:00:00-05:00"))).toBe(false);
   });
 });
+
+describe("World AIDS Day 2026 homepage slide schedule (Eastern Time)", () => {
+  const wad = defaultSlides.find((s) => s.cta.href === "/health/hiv-aids")!;
+  it("is hidden before Nov 30, 2026", () => {
+    expect(isSlideActive(wad, t("2026-11-29T23:59:59-05:00"))).toBe(false);
+  });
+  it("shows on Nov 30 and Dec 1, 2026", () => {
+    expect(isSlideActive(wad, t("2026-11-30T00:00:00-05:00"))).toBe(true);
+    expect(isSlideActive(wad, t("2026-12-01T12:00:00-05:00"))).toBe(true);
+    expect(isSlideActive(wad, t("2026-12-01T23:59:59-05:00"))).toBe(true);
+  });
+  it("is removed at 12:00 AM ET on Dec 2, 2026", () => {
+    expect(isSlideActive(wad, t("2026-12-02T00:00:00-05:00"))).toBe(false);
+  });
+  it("leads the carousel and links to the HIV & AIDS page, not an external site", () => {
+    expect(defaultSlides[0]).toBe(wad);
+    expect(wad.cta.href.startsWith("/")).toBe(true);
+  });
+});

@@ -29,6 +29,14 @@ const pages = [
     image: `${SITE}/healthy-pregnancy-og.jpg`,
     imageAlt: "A public health nurse checks the blood pressure of a smiling pregnant woman at home.",
   },
+  {
+    path: "health/hiv-aids",
+    title: "HIV & AIDS: Understanding, Prevention, Testing & Treatment | East Central Health District",
+    description:
+      "Learn what HIV and AIDS are, how HIV is transmitted, why testing matters, how to prevent HIV, and where to find HIV services in East Central Georgia.",
+    image: `${SITE}/world-aids-day-og.jpg`,
+    imageAlt: "Two people's hands passing a medicine bottle marked with a red HIV awareness ribbon.",
+  },
 ];
 
 const base = readFileSync("dist/index.html", "utf8");

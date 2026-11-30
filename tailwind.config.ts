@@ -41,6 +41,13 @@ export default {
         },
         "pink-soft": "hsl(var(--pink-soft))",
         "pink-medium": "hsl(var(--pink-medium))",
+        ribbon: {
+          DEFAULT: "hsl(var(--ribbon))",
+          foreground: "hsl(var(--ribbon-foreground))",
+          hover: "hsl(var(--ribbon-hover))",
+          soft: "hsl(var(--ribbon-soft))",
+          medium: "hsl(var(--ribbon-medium))",
+        },
         maternal: {
           DEFAULT: "hsl(var(--maternal))",
           foreground: "hsl(var(--maternal-foreground))",

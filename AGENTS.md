@@ -8,3 +8,5 @@
 - Merged/renamed post slugs: `post_slug_redirects` (in-app) plus matching 301 rules in `public/.htaccess` for Pair — Pair serves static files, so both are needed.
 - ServSafe registration uses the existing Environmental Health page template with a focused registration section and a hosted PDF pointer; download through a Blob so the file saves reliably on the same origin.
 - Mobile Clinic upcoming lists use the shared schedule predicate with confirmed dates and Eastern end times; monthly JSON snapshots are historical/test inputs, not a live fallback, so administrator edits remain authoritative.
+- Homepage slide extras (`body`, `credit`, `textClass`, `overlay`) are optional per-slide fields merged with `cn` in HeroSlider — lets one campaign slide adjust its caption without changing the shared carousel layout.
+- `/health/hiv-aids` (HivAids.tsx) is the permanent HIV education page; it links to the single HIV Prevention program record instead of duplicating service details, and states no hours, prices or locations.

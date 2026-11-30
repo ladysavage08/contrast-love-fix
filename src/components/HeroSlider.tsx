@@ -9,6 +9,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { useHeroSlides } from "@/hooks/useHeroSlides";
+import { cn } from "@/lib/utils";
 
 import communityCrowd from "@/assets/slide-community-crowd.jpg";
 import mobileClinic from "@/assets/hero-mobile-clinic.jpg";
@@ -16,6 +17,7 @@ import immunization from "@/assets/slide-immunization.jpg";
 import preparednessMonth from "@/assets/national-preparedness-month.jpg";
 import diabetesAwareness from "@/assets/slide-diabetes-awareness-v2.jpg";
 import breastCancerAwareness from "@/assets/slide-breast-cancer-awareness.jpg";
+import worldAidsDay from "@/assets/world-aids-day-2026.jpg";
 
 type Slide = {
   image: string;
@@ -23,6 +25,14 @@ type Slide = {
   eyebrow: string;
   title: string;
   subtitle?: string;
+  /** Optional supporting sentence shown under the subtitle. */
+  body?: string;
+  /** Optional image source credit shown in the corner of the slide. */
+  credit?: string;
+  /** Optional classes for the text column, e.g. a narrower width so text stays clear of the photo's subject. */
+  textClass?: string;
+  /** Optional classes replacing the dark overlay gradient, for photos that are light behind the caption. */
+  overlay?: string;
   cta: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
   /** Tailwind object-position classes, e.g. "object-center sm:object-right". Keeps focal subject visible across breakpoints. */
@@ -40,6 +50,26 @@ export const isSlideActive = (s: { startsAt?: string; expiresAt?: string }, now:
 
 /** Fallback slides used when no admin-managed slides exist or fetch fails. */
 export const defaultSlides: Slide[] = [
+  {
+    image: worldAidsDay,
+    alt: "Two people's hands passing a medicine bottle marked with a red HIV awareness ribbon.",
+    eyebrow: "",
+    title: "World AIDS Day 2026",
+    subtitle: "Ending AIDS Starts With Access.",
+    body: "This December 1, join East Central Health District in raising awareness, reducing stigma, and expanding access to HIV prevention, testing, treatment, and care.",
+    credit: "Image: World Health Organization",
+    cta: { label: "Learn About HIV & AIDS", href: "/health/hiv-aids" },
+    // Narrower text column so the caption stays clear of the ribbon, the arrows and the slide dots.
+    textClass: "px-14 pt-10 sm:max-w-[31rem] sm:pb-20 sm:pl-16 md:pb-20 md:pl-16",
+    // Dark behind the caption for AA contrast, clearer over the ribbon (beside the text on wide screens, below it on phones).
+    overlay:
+      "max-sm:bg-[linear-gradient(to_bottom,hsl(var(--foreground)/0.97)_0,hsl(var(--foreground)/0.97)_5.5rem,hsl(var(--foreground)/0.84)_9rem,hsl(var(--foreground)/0.82)_16.5rem,hsl(var(--foreground)/0.3)_18.5rem,hsl(var(--foreground)/0.3)_21rem,hsl(var(--foreground)/0.8)_23.5rem)] sm:bg-[linear-gradient(to_right,hsl(var(--foreground)/0.88)_0,hsl(var(--foreground)/0.82)_26rem,hsl(var(--foreground)/0)_40rem)]",
+    // Keep the red ribbon visible beside (wide screens) or below (phones) the caption instead of under it.
+    focal: "max-sm:top-24 max-sm:h-[110%] max-sm:object-[60%_center] sm:w-[max(100%,58rem)] sm:max-w-none",
+    // Nov 30, 2026 12:00 a.m. through Dec 2, 2026 12:00 a.m. EST (America/New_York).
+    startsAt: "2026-11-30T00:00:00-05:00",
+    expiresAt: "2026-12-02T00:00:00-05:00",
+  },
   {
     image: diabetesAwareness,
     alt: "A smiling multigenerational family in blue clothing in an autumn park beside a silver diabetes awareness ribbon with a blue circle.",
@@ -176,7 +206,10 @@ const HeroSlider = () => {
                 {/* Stronger bottom gradient on phones for readable caption; sides on desktop. */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-foreground/95 via-foreground/75 to-foreground/20 sm:bg-gradient-to-r sm:from-foreground/85 sm:via-foreground/55 sm:to-transparent"
+                  className={cn(
+                    "absolute inset-0 bg-gradient-to-t from-foreground/95 via-foreground/75 to-foreground/20 sm:bg-gradient-to-r sm:from-foreground/85 sm:via-foreground/55 sm:to-transparent",
+                    slide.overlay,
+                  )}
                 />
                 {/* Mouse-only convenience: whole slide links to the same place as the button.
                     Hidden from keyboard/AT so the visible button stays the single stop. */}
@@ -190,8 +223,13 @@ const HeroSlider = () => {
                     <span className="sr-only">{slide.title}</span>
                   </a>
                 ) : null}
+                {slide.credit ? (
+                  <p className="absolute right-2 top-2 rounded bg-foreground/80 px-2 py-1 text-xs text-background">
+                    {slide.credit}
+                  </p>
+                ) : null}
                 {/* pb-20 on mobile clears the dots pill so the CTA is always fully visible. */}
-                <div className="relative flex h-full w-full min-w-0 max-w-2xl flex-col justify-end gap-2.5 p-4 pb-20 text-background sm:justify-center sm:gap-3 sm:p-8 sm:pb-8 md:p-10">
+                <div className={cn("relative flex h-full w-full min-w-0 max-w-2xl flex-col justify-end gap-2.5 p-4 pb-20 text-background sm:justify-center sm:gap-3 sm:p-8 sm:pb-8 md:p-10", slide.textClass)}>
                   {slide.eyebrow ? (
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-background/90 sm:text-sm">
                       {slide.eyebrow}
@@ -204,6 +242,9 @@ const HeroSlider = () => {
                     <p className="max-w-xl text-sm text-background/90 sm:text-base">
                       {slide.subtitle}
                     </p>
+                  ) : null}
+                  {slide.body ? (
+                    <p className="max-w-xl text-sm text-background">{slide.body}</p>
                   ) : null}
                   <div className="mt-1 flex flex-wrap items-center gap-2 sm:mt-2">
                     {slide.cta.label ? (

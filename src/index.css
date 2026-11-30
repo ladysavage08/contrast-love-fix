@@ -49,6 +49,12 @@ All colors MUST be HSL.
     --maternal-soft: 270 60% 96%;
     --maternal-medium: 270 45% 85%;
     --maternal-navy: 222 60% 18%;
+    /* HIV/AIDS awareness red ribbon (white text on --ribbon ≈ 7:1). */
+    --ribbon: 355 78% 36%;
+    --ribbon-foreground: 0 0% 100%;
+    --ribbon-hover: 355 78% 28%;
+    --ribbon-soft: 355 80% 97%;
+    --ribbon-medium: 355 70% 86%;
     --autumn: 25 85% 40%;
     --autumn-soft: 32 90% 93%;
 
