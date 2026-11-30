@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Phone,
   MapPin,
@@ -6,21 +6,17 @@ import {
   Clock,
   AlertCircle,
   Download,
-  Printer,
   LayoutGrid,
   Table as TableIcon,
   Filter,
 } from "lucide-react";
 import WegoLayout from "@/components/wego/WegoLayout";
 import ManagedLink from "@/components/ManagedLink";
-import { easternNow } from "@/lib/eventOccurrences";
+import { todayKey as getTodayKey } from "@/lib/eventDate";
 import {
   entryTypeLabel,
   formatLongDate,
   groupByDate,
-  hasUpcomingVisit,
-  noUpcomingVisitsMessage,
-  splitByCompletion,
   type ScheduleEntry,
   type ScheduleEntryType,
 } from "@/data/wegoSchedule";
@@ -43,7 +39,7 @@ const TYPE_BADGE: Record<ScheduleEntryType, string> = {
   holiday: "bg-muted text-foreground border border-border",
 };
 
-const PDF_HREF = "/wego-december-2026-schedule.pdf";
+const PDF_HREF = "/wego-may-2026-schedule.pdf";
 
 /** Build a Google Maps search URL for a venue + address. */
 const mapsHref = (entry: ScheduleEntry) => {
@@ -101,14 +97,7 @@ function postToEntry(p: Post): ScheduleEntry | null {
 type ViewMode = "cards" | "table";
 
 const WegoSchedule = () => {
-  // Re-check the clock every minute so a visit leaves the upcoming list as
-  // soon as its end time (Eastern) passes, without a page refresh.
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-  const todayKey = easternNow(now).key;
+  const todayKey = getTodayKey();
   // includeCancelled: true so canceled stops stay listed with a "Canceled"
   // label instead of silently disappearing from the schedule.
   const { data: events = [], isLoading, isError } = useEvents({
@@ -173,32 +162,20 @@ const WegoSchedule = () => {
     return entries.filter((e) => isPublic(e) && e.county === county);
   }, [entries, county]);
 
+  const grouped = useMemo(() => groupByDate(filtered), [filtered]);
+
+  const tableRows = useMemo(
+    () =>
+      filtered
+        .filter((e) => (county === "all" ? true : isPublic(e)))
+        .sort((a, b) => a.date.localeCompare(b.date)),
+    [filtered, county],
+  );
+
   const entryKey = (e: ScheduleEntry) =>
     `${e.date}|${e.county ?? ""}|${e.time ?? ""}`;
   const isEntryCancelled = (e: ScheduleEntry) =>
     cancelledKeys.has(entryKey(e));
-
-  // Visits whose end time has passed move out of the upcoming list and into
-  // the collapsed "Completed visits" history below.
-  const { upcoming, completed } = useMemo(
-    () => splitByCompletion(filtered, now),
-    [filtered, now],
-  );
-  const hasVisitsAhead = hasUpcomingVisit(upcoming, isEntryCancelled);
-  const currentMonthName = new Date(`${todayKey.slice(0, 7)}-01T00:00:00`).toLocaleDateString(
-    "en-US",
-    { month: "long" },
-  );
-
-  const grouped = useMemo(() => groupByDate(upcoming), [upcoming]);
-
-  const tableRows = useMemo(
-    () =>
-      upcoming
-        .filter((e) => (county === "all" ? true : isPublic(e)))
-        .sort((a, b) => a.date.localeCompare(b.date)),
-    [upcoming, county],
-  );
 
   return (
     <WegoLayout breadcrumb={[{ label: "Schedule" }]}>
@@ -208,7 +185,7 @@ const WegoSchedule = () => {
             Mobile Health Clinic Schedule
           </h1>
           <div aria-hidden="true" className="mt-3 h-1 w-20 bg-accent-gold" />
-          <p className="mt-2 text-sm text-muted-foreground">Updated November 30, 2026</p>
+          <p className="mt-2 text-sm text-muted-foreground">Updated October 30, 2026</p>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
             Dates, times, and locations may change. Please call ahead to
             confirm a stop before traveling.
@@ -236,28 +213,24 @@ const WegoSchedule = () => {
 
             <div
               role="note"
-              aria-labelledby="month-notes-heading"
+              aria-labelledby="november-heading"
               className="mt-4 rounded-lg border-l-4 border-primary bg-muted/40 p-4"
             >
-              <h3 id="month-notes-heading" className="text-base font-semibold">
-                December 2026 Schedule Notes
+              <h3 id="november-heading" className="text-base font-semibold">
+                November 2026 Schedule Notes
               </h3>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed">
                 <li>
-                  <strong>Wednesday, December 23</strong> — The Mobile Unit
-                  closes at 12:00 noon.
-                </li>
-                <li>
-                  <strong>Thursday, December 24 &amp; Friday, December 25</strong>{" "}
-                  — Holiday: no Mobile Unit services.
-                </li>
-                <li>
-                  <strong>Thursday, December 31</strong> — The Mobile Unit
-                  closes at 12:00 noon.
-                </li>
-                <li>
-                  <strong>Friday, January 1, 2027</strong> — Holiday: no Mobile
+                  <strong>Wednesday, November 11</strong> — Holiday: no Mobile
                   Unit services.
+                </li>
+                <li>
+                  <strong>Wednesday, November 25</strong> — The Mobile Unit
+                  closes at 12:00 noon.
+                </li>
+                <li>
+                  <strong>Thursday, November 26 &amp; Friday, November 27</strong>{" "}
+                  — Holiday: no Mobile Unit services.
                 </li>
               </ul>
             </div>
@@ -307,7 +280,7 @@ const WegoSchedule = () => {
             {/* Toolbar */}
             {!isLoading && !isError && (
               <div
-                className="mt-6 flex flex-col gap-3 rounded-lg border border-border bg-card p-3 print:hidden sm:flex-row sm:items-center sm:justify-between"
+                className="mt-6 flex flex-col gap-3 rounded-lg border border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between"
                 role="toolbar"
                 aria-label="Schedule controls"
               >
@@ -368,35 +341,25 @@ const WegoSchedule = () => {
                     </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="inline-flex min-h-[40px] items-center gap-1 rounded border border-primary px-3 py-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    <Printer className="h-4 w-4" aria-hidden="true" />
-                    Print
-                  </button>
-
                   <a
                     href={PDF_HREF}
                     download
                     className="inline-flex min-h-[40px] items-center gap-1 rounded border border-primary px-3 py-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    Download December PDF
+                    Download PDF
                   </a>
                 </div>
               </div>
             )}
 
-            {!isLoading && !isError && !hasVisitsAhead && (
+            {!isLoading && !isError && grouped.length === 0 && (
               <p
                 role="status"
-                className="mt-6 rounded-lg border border-dashed border-border bg-muted/40 p-6 text-center text-sm text-foreground"
+                className="mt-6 rounded-lg border border-dashed border-border bg-muted/40 p-6 text-center text-sm text-muted-foreground"
               >
-                {county === "all"
-                  ? noUpcomingVisitsMessage(currentMonthName)
-                  : "No upcoming stops are scheduled for this county. Try another county or call 1-877-884-WEGO."}
+                No stops scheduled in the next two months. Try another county or
+                call 1-877-884-WEGO.
               </p>
             )}
 
@@ -525,32 +488,9 @@ const WegoSchedule = () => {
                 </table>
               </div>
             )}
-
-            {/* Completed visits stay on record here instead of the upcoming list. */}
-            {!isLoading && !isError && completed.length > 0 && (
-              <details className="mt-6 rounded-lg border border-border bg-card p-4 print:hidden">
-                <summary className="cursor-pointer text-sm font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                  Completed visits ({completed.length})
-                </summary>
-                <ul className="mt-3 divide-y divide-border text-sm">
-                  {completed.map((entry, i) => (
-                    <li key={`${entry.date}-done-${i}`} className="py-2 text-muted-foreground">
-                      <time dateTime={entry.date} className="font-medium text-foreground">
-                        {formatLongDate(entry.date)}
-                      </time>
-                      {" — "}
-                      {entry.county ? `${entry.county} County` : entryTypeLabel(entry.type)}
-                      {entry.time ? `, ${entry.time}` : ""}
-                      {entry.location ? `, ${entry.location}` : ""}
-                      {isEntryCancelled(entry) ? " (Canceled)" : ""}
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
           </section>
 
-          <aside aria-label="Sidebar" className="space-y-6 print:hidden">
+          <aside aria-label="Sidebar" className="space-y-6">
             <section
               aria-labelledby="call-heading"
               className="rounded-lg border border-border p-5"
@@ -616,7 +556,7 @@ const WegoSchedule = () => {
       <div
         role="region"
         aria-label="Mobile Health Clinic contact"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-primary text-primary-foreground shadow-lg print:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-primary text-primary-foreground shadow-lg"
       >
         <div className="container flex flex-col items-center justify-between gap-2 py-3 text-center sm:flex-row sm:text-left">
           <p className="text-sm font-semibold sm:text-base">

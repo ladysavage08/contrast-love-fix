@@ -1,5 +1,3 @@
-import { isOccurrenceOver, type OccurrenceRow } from "@/lib/eventOccurrences";
-
 /**
  * Mobile Health Clinic ("WeGo") monthly schedule.
  *
@@ -250,44 +248,4 @@ export function entryTypeLabel(type: ScheduleEntryType): string {
     case "holiday":
       return "Holiday";
   }
-}
-
-/* ------------------------ upcoming vs. completed ------------------------ */
-
-/**
- * True once a schedule entry has ended in Eastern Time: after the end of its
- * time range, or after the end of the day when it has no time range.
- */
-export function isEntryOver(entry: ScheduleEntry, now: Date = new Date()): boolean {
-  return isOccurrenceOver(
-    { event_date: entry.date, event_time: entry.time ?? null } as OccurrenceRow,
-    now,
-  );
-}
-
-/** Split entries into those still ahead and those already finished, each soonest-first. */
-export function splitByCompletion(
-  entries: ScheduleEntry[],
-  now: Date = new Date(),
-): { upcoming: ScheduleEntry[]; completed: ScheduleEntry[] } {
-  const upcoming: ScheduleEntry[] = [];
-  const completed: ScheduleEntry[] = [];
-  for (const e of entries) (isEntryOver(e, now) ? completed : upcoming).push(e);
-  const byDate = (a: ScheduleEntry, b: ScheduleEntry) => a.date.localeCompare(b.date);
-  return { upcoming: upcoming.sort(byDate), completed: completed.sort(byDate) };
-}
-
-/** True when at least one public, non-canceled clinic visit is still ahead. */
-export function hasUpcomingVisit(
-  upcoming: ScheduleEntry[],
-  isCancelled: (e: ScheduleEntry) => boolean = () => false,
-): boolean {
-  return upcoming.some(
-    (e) => (e.type === "clinic" || e.type === "special") && !isCancelled(e),
-  );
-}
-
-/** Notice shown once no confirmed visits remain. */
-export function noUpcomingVisitsMessage(monthName: string): string {
-  return `No additional Mobile Health Clinic visits are currently scheduled for ${monthName}. Please check back for the next schedule.`;
 }
