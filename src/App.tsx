@@ -55,6 +55,7 @@ import AdminWegoRequests from "./pages/AdminWegoRequests.tsx";
 import FluShot, { FluShotEs } from "./pages/FluShot.tsx";
 import AdminFluClinics from "./pages/AdminFluClinics.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import CountyScheduleNotice from "./pages/CountyScheduleNotice.tsx";
 import SiteAlertBanner from "./components/SiteAlertBanner.tsx";
 import SiteAlertModal from "./components/SiteAlertModal.tsx";
 import AnalyticsTracker from "./components/AnalyticsTracker.tsx";
@@ -94,6 +95,7 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/counties" element={<Counties />} />
           <Route path="/counties/:slug" element={<CountyPage />} />
+          <Route path="/counties/:slug/schedule-notice" element={<CountyScheduleNotice />} />
           <Route path="/counties/:slug/boh-recordings" element={<CountyBohRecordings />} />
           <Route path="/programs" element={<Programs />} />
           <Route path="/programs/home-visiting-program" element={<HomeVisitingProgram />} />

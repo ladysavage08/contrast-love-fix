@@ -227,3 +227,14 @@ All colors MUST be HSL.
     min-height: 44px;
   }
 }
+
+/* Printable clinic notices: US Letter portrait, notice only. */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.6in;
+  }
+  body:has(.print-notice) {
+    background: #fff;
+  }
+}

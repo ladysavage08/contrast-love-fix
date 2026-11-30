@@ -4,6 +4,8 @@ import SiteFooter from "@/components/SiteFooter";
 import CountyTile from "@/components/CountyTile";
 import { counties } from "@/data/counties";
 import { useCountyHours, applyHoursOverrides } from "@/hooks/useCountyHours";
+import { useScheduleExceptions, useTodayET } from "@/hooks/useScheduleExceptions";
+import { currentAndUpcoming } from "@/lib/clinicSchedule";
 
 /**
  * Counties landing page.
@@ -13,6 +15,8 @@ import { useCountyHours, applyHoursOverrides } from "@/hooks/useCountyHours";
 
 const Counties = () => {
   const hoursOverrides = useCountyHours();
+  const { exceptions } = useScheduleExceptions();
+  const today = useTodayET();
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -54,7 +58,11 @@ const Counties = () => {
           <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {counties.map((county) => (
               <li key={county.slug} className="flex">
-                <CountyTile county={applyHoursOverrides(county, hoursOverrides)} />
+                <CountyTile
+                  county={applyHoursOverrides(county, hoursOverrides)}
+                  nextException={currentAndUpcoming(exceptions, county.slug, today)[0]}
+                  today={today}
+                />
               </li>
             ))}
           </ul>

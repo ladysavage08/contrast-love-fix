@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { County, CountyHoursRow } from "@/data/counties";
+import { parseStaffing, type StaffingDay } from "@/lib/clinicSchedule";
 
 /**
  * Live hours overrides.
@@ -21,6 +22,7 @@ export interface CountyHoursOverride {
   hours: CountyHoursRow[] | null;
   walk_in_hours: CountyHoursRow[] | null;
   notes: string[] | null;
+  staffing: StaffingDay[] | null;
 }
 
 const asStrings = (value: unknown): string[] | null =>
@@ -47,7 +49,7 @@ export const useCountyHours = () => {
     (async () => {
       const { data, error } = await supabase
         .from("county_hours")
-        .select("county_slug, site_name, hours_summary, lunch_closure, hours, walk_in_hours, notes")
+        .select("county_slug, site_name, hours_summary, lunch_closure, hours, walk_in_hours, notes, staffing")
         .eq("published", true);
       if (!active || error || !data) return;
       setOverrides(
@@ -59,6 +61,7 @@ export const useCountyHours = () => {
           hours: asRows(row.hours),
           walk_in_hours: asRows(row.walk_in_hours),
           notes: asStrings(row.notes),
+          staffing: parseStaffing(row.staffing),
         })),
       );
     })();
@@ -87,6 +90,7 @@ export const applyHoursOverrides = (
     if (countyLevel.hours_summary) next.hoursSummary = countyLevel.hours_summary;
     if (countyLevel.lunch_closure !== null) next.lunchClosure = countyLevel.lunch_closure;
     if (countyLevel.hours) next.hours = countyLevel.hours;
+    if (countyLevel.staffing) next.staffing = countyLevel.staffing;
   }
 
   if (county.clinicSites?.length) {

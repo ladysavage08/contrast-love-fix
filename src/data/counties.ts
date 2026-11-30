@@ -63,6 +63,8 @@ export interface County {
   relatedLinks?: CountyRelatedLink[];
   /** Optional list of additional clinic / office sites for this county. */
   clinicSites?: CountyClinicSite[];
+  /** Recurring nursing/receptionist availability; comes only from the database (county_hours.staffing). */
+  staffing?: import("@/lib/clinicSchedule").StaffingDay[];
 }
 
 const defaultRelated = (countyName: string): CountyRelatedLink[] => {
