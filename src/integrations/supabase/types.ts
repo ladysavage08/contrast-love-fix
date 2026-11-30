@@ -145,7 +145,6 @@ export type Database = {
           notes: Json | null
           published: boolean
           site_name: string | null
-          staffing: Json | null
           updated_at: string
           updated_by_email: string | null
           walk_in_hours: Json | null
@@ -160,7 +159,6 @@ export type Database = {
           notes?: Json | null
           published?: boolean
           site_name?: string | null
-          staffing?: Json | null
           updated_at?: string
           updated_by_email?: string | null
           walk_in_hours?: Json | null
@@ -175,7 +173,6 @@ export type Database = {
           notes?: Json | null
           published?: boolean
           site_name?: string | null
-          staffing?: Json | null
           updated_at?: string
           updated_by_email?: string | null
           walk_in_hours?: Json | null
@@ -499,63 +496,6 @@ export type Database = {
           slug?: string
           title?: string
           updated_at?: string
-        }
-        Relationships: []
-      }
-      schedule_exceptions: {
-        Row: {
-          close_time: string | null
-          county_slugs: string[]
-          created_at: string
-          districtwide: boolean
-          end_date: string
-          id: string
-          is_emergency: boolean
-          kind: string
-          open_time: string | null
-          public_note: string | null
-          site_name: string | null
-          start_date: string
-          status: string
-          title: string
-          updated_at: string
-          updated_by_email: string | null
-        }
-        Insert: {
-          close_time?: string | null
-          county_slugs?: string[]
-          created_at?: string
-          districtwide?: boolean
-          end_date: string
-          id?: string
-          is_emergency?: boolean
-          kind?: string
-          open_time?: string | null
-          public_note?: string | null
-          site_name?: string | null
-          start_date: string
-          status?: string
-          title?: string
-          updated_at?: string
-          updated_by_email?: string | null
-        }
-        Update: {
-          close_time?: string | null
-          county_slugs?: string[]
-          created_at?: string
-          districtwide?: boolean
-          end_date?: string
-          id?: string
-          is_emergency?: boolean
-          kind?: string
-          open_time?: string | null
-          public_note?: string | null
-          site_name?: string | null
-          start_date?: string
-          status?: string
-          title?: string
-          updated_at?: string
-          updated_by_email?: string | null
         }
         Relationships: []
       }

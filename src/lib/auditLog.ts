@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 
-type AuditEvent = "login_success" | "login_failed" | "admin_access" | "schedule_change";
+type AuditEvent = "login_success" | "login_failed" | "admin_access";
 
 export async function logAuditEvent(
   event_type: AuditEvent,

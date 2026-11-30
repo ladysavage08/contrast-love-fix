@@ -2,6 +2,3 @@
 - [ ] Go-live (Compass merge, .htaccess redirects, package upload) — waiting for user to confirm the Pair package upload
 - [x] ServSafe: convert and check the 2027 PDF, add download/print and registration information, verify and package
 - [x] Homepage relevance: expiration/feature controls, current-news filtering, upcoming-event ordering, tests and Pair package
-- [ ] December 2026 schedule: central exceptions + staffing data, public county pages/cards/alerts, notice article + banner, printable notices, admin "Clinic Schedules & Closures", tests, AGENTS.md, Pair package, final report
-- [ ] December 2026 Mobile Health Clinic schedule — waiting for the PDF (only the file name arrived)
-- [ ] Taliaferro Friday hours conflict (card says 8–1 by appt., page says closed) — flagged for the user's review, not changed
