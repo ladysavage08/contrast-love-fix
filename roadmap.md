@@ -2,3 +2,4 @@
 - [ ] Go-live (Compass merge, .htaccess redirects, package upload) — waiting for user to confirm the Pair package upload
 - [x] ServSafe: convert and check the 2027 PDF, add download/print and registration information, verify and package
 - [x] Homepage relevance: expiration/feature controls, current-news filtering, upcoming-event ordering, tests and Pair package
+- [x] December 2026 Mobile Health Clinic schedule: 11 visits + holiday dates, auto-removal of finished visits, print + PDF, package
