@@ -15,7 +15,7 @@
 |---|---|
 | Tue, Dec 15 | Jefferson closed |
 | Tue, Dec 22 | Emanuel closes at 4:30 PM |
-| Wed, Dec 23 | Glascock, Lincoln, Wilkes, Taliaferro, McDuffie, Columbia, Richmond, Jenkins close at noon |
+| Wed, Dec 23 | Glascock, Lincoln, Wilkes, Taliaferro, McDuffie, Columbia, Richmond (all four locations: Laney Walker, South Augusta, Environmental Health, TB Control) and Jenkins close at noon |
 | Wed, Dec 23 | Emanuel and Burke closed |
 | Wed, Dec 23 | Warren, Jefferson, Screven: "Reduced hours — please call before visiting" (no times shown until confirmed) |
 | Thu, Dec 24 | All locations closed |
@@ -23,14 +23,13 @@
 | Mon, Dec 28 | Taliaferro closed |
 | Tue, Dec 29 | Wilkes open 8 AM – noon |
 | Wed, Dec 30 | Wilkes open 8 AM – noon; Warren closed |
-| Thu, Dec 31 | Warren and Wilkes closed; all other counties close at noon |
+| Thu, Dec 31 | Warren and Wilkes closed; all other counties close at noon (Richmond: all four locations) |
 | Fri, Jan 1, 2027 | All locations closed |
 
 All weekdays were checked against the calendar and match.
 
 ## Open items
 
-- **Richmond locations** for the noon closings (Dec 23 and 31): waiting on your answer. Until then the plan covers Laney Walker and South Augusta only, as named in the brief.
 - **Warren, Jefferson, Screven on Dec 23**: shown as reduced hours / call ahead until you send the confirmed times; adding them later is a content update that appears right away.
 - **Warren Friday**: already listed as closed; left unchanged.
 - Noticed but not part of this work: Taliaferro's county card says "Fri 8:00 AM – 1:00 PM (call for appt.)" while its page table says Friday closed. Not touched unless you ask.
