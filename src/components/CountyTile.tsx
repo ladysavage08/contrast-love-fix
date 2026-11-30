@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarClock, Clock, Info, MapPin, Phone, Stethoscope, User } from "lucide-react";
 import type { County } from "@/data/counties";
+import { NewScheduleBadge } from "@/components/ScheduleUpdateNotice";
 import {
   describeException,
   exceptionTiming,
@@ -43,7 +44,10 @@ const CountyTile = ({ county, nextException, today }: CountyTileProps) => {
     <article className="flex h-full w-full flex-col overflow-hidden rounded-lg border border-t-[3px] border-border border-t-accent-gold bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-md focus-within:shadow-md sm:min-h-[420px]">
       {/* Header */}
       <header className="border-b border-border px-4 py-3.5 sm:p-5">
-        <h3 className="text-base font-bold text-foreground sm:text-xl">{county.name}</h3>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <h3 className="text-base font-bold text-foreground sm:text-xl">{county.name}</h3>
+          {today && <NewScheduleBadge countySlug={county.slug} today={today} />}
+        </div>
         <p className="mt-0.5 text-sm text-muted-foreground sm:mt-1">{county.healthDept}</p>
       </header>
 
